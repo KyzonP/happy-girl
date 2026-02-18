@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dke7i5nboa6nt"]
+
+[ext_resource type="Script" uid="uid://danh5qejww326" path="res://Scripts/game.gd" id="1_iukft"]
+[ext_resource type="Script" uid="uid://6pif4aiccgjq" path="res://Scripts/player.gd" id="2_gl6un"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iukft"]
+size = Vector2(322, 33)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iukft"]
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_iukft")
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(0, 25.5)
+shape = SubResource("RectangleShape2D_iukft")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(5, 5)
+
+[node name="Player" type="RigidBody2D" parent="."]
+script = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_iukft")

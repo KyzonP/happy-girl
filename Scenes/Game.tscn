@@ -1,0 +1,313 @@
+[gd_scene load_steps=26 format=3 uid="uid://dke7i5nboa6nt"]
+
+[ext_resource type="Script" uid="uid://danh5qejww326" path="res://Scripts/game.gd" id="1_iukft"]
+[ext_resource type="Texture2D" uid="uid://c84detuvsrxmq" path="res://Assets/Layer6.png" id="2_acvyw"]
+[ext_resource type="Script" uid="uid://6pif4aiccgjq" path="res://Scripts/player.gd" id="2_gl6un"]
+[ext_resource type="Script" uid="uid://y11chydqvpdo" path="res://Scripts/pipe.gd" id="3_j5yw3"]
+[ext_resource type="Script" uid="uid://c1cdqfgsdpmp0" path="res://Scripts/parallax.gd" id="4_acvyw"]
+[ext_resource type="FontFile" uid="uid://cc8msvtoa43j0" path="res://Font/PrStart.ttf" id="4_kldst"]
+[ext_resource type="AudioStream" uid="uid://b5hnnsbh7yx3m" path="res://Audio/GainPoint.mp3" id="5_b2bpf"]
+[ext_resource type="AudioStream" uid="uid://cu5idwv1hg4o" path="res://Audio/Death Sound.mp3" id="6_7lihs"]
+[ext_resource type="Texture2D" uid="uid://cathva1d85xl2" path="res://Assets/Layer5.png" id="7_dahhg"]
+[ext_resource type="Texture2D" uid="uid://c7v8lj27kr7nw" path="res://Assets/Layer4.png" id="8_3so38"]
+[ext_resource type="Texture2D" uid="uid://lm6x5bb0pvk5" path="res://Assets/Layer3.png" id="9_3cx6b"]
+[ext_resource type="Texture2D" uid="uid://ce464rh1ixwny" path="res://Assets/Shelah.png" id="9_wxwew"]
+[ext_resource type="Texture2D" uid="uid://cj1wn3kmyriq7" path="res://Assets/Layer2.png" id="10_wxwew"]
+[ext_resource type="Texture2D" uid="uid://bwj0vu1ku745d" path="res://Assets/Layer1.png" id="11_acvyw"]
+[ext_resource type="Texture2D" uid="uid://fsvxwlcm26c4" path="res://Assets/Obstacle2.png" id="12_acvyw"]
+[ext_resource type="Texture2D" uid="uid://di2udwansaox5" path="res://Assets/Obstacle.png" id="12_alh3a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iukft"]
+size = Vector2(322, 33)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iukft"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_acvyw"]
+atlas = ExtResource("9_wxwew")
+region = Rect2(0, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alh3a"]
+atlas = ExtResource("9_wxwew")
+region = Rect2(66, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4q8tf"]
+atlas = ExtResource("9_wxwew")
+region = Rect2(132, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3xnh"]
+atlas = ExtResource("9_wxwew")
+region = Rect2(198, 0, 66, 66)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8r6kd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_acvyw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alh3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4q8tf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3xnh")
+}],
+"loop": false,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gl6un"]
+size = Vector2(20, 479)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5yw3"]
+size = Vector2(8, 152)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_iukft")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Layer6-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("2_acvyw")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 64.0
+
+[node name="Layer6-2" type="Sprite2D" parent="Background"]
+z_index = -2
+position = Vector2(360, 0)
+texture = ExtResource("2_acvyw")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 64.0
+
+[node name="Layer5-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("7_dahhg")
+
+[node name="Layer4-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("8_3so38")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 32.0
+
+[node name="Layer4-2" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(360, 0)
+texture = ExtResource("8_3so38")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 32.0
+
+[node name="Layer3-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("9_3cx6b")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 16.0
+
+[node name="Layer3-2" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(360, 0)
+texture = ExtResource("9_3cx6b")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 16.0
+
+[node name="Layer2-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("10_wxwew")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 8.0
+
+[node name="Layer2-2" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(360, 0)
+texture = ExtResource("10_wxwew")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 8.0
+
+[node name="Layer1-1" type="Sprite2D" parent="Background"]
+z_index = -1
+texture = ExtResource("11_acvyw")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 4.0
+
+[node name="Layer1-3" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(30, 15)
+texture = ExtResource("11_acvyw")
+flip_h = true
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 4.0
+
+[node name="Layer1-4" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(390, 15)
+texture = ExtResource("11_acvyw")
+flip_h = true
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 4.0
+
+[node name="Layer1-2" type="Sprite2D" parent="Background"]
+z_index = -1
+position = Vector2(360, 0)
+texture = ExtResource("11_acvyw")
+script = ExtResource("4_acvyw")
+endPos = -360
+startPos = 360
+travelTime = 4.0
+
+[node name="Floor" type="Area2D" parent="."]
+position = Vector2(0, 275)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(0, 25.5)
+shape = SubResource("RectangleShape2D_iukft")
+
+[node name="Roof" type="StaticBody2D" parent="."]
+position = Vector2(0, -360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Roof"]
+position = Vector2(0, 25.5)
+shape = SubResource("RectangleShape2D_iukft")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+texture_filter = 1
+
+[node name="Player" type="RigidBody2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+freeze_mode = 1
+script = ExtResource("2_gl6un")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape2D_iukft")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Player"]
+sprite_frames = SubResource("SpriteFrames_8r6kd")
+autoplay = "default"
+frame_progress = 1.0
+
+[node name="Pipe" type="Area2D" parent="."]
+position = Vector2(300, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_j5yw3")
+
+[node name="Top" type="CollisionShape2D" parent="Pipe"]
+position = Vector2(0, -315.5)
+shape = SubResource("RectangleShape2D_gl6un")
+
+[node name="Bottom" type="CollisionShape2D" parent="Pipe"]
+position = Vector2(0, 315.5)
+shape = SubResource("RectangleShape2D_gl6un")
+
+[node name="Gap" type="Area2D" parent="Pipe"]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe/Gap"]
+shape = SubResource("RectangleShape2D_j5yw3")
+
+[node name="TopSprite" type="Sprite2D" parent="Pipe"]
+position = Vector2(0, -396)
+texture = ExtResource("12_alh3a")
+
+[node name="BottomSprite" type="Sprite2D" parent="Pipe"]
+position = Vector2(0, 396)
+rotation = 3.14159
+texture = ExtResource("12_acvyw")
+flip_h = true
+flip_v = true
+
+[node name="HighScore" type="RichTextLabel" parent="."]
+offset_left = -179.0
+offset_top = -312.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_kldst")
+bbcode_enabled = true
+text = "[center]High Score: 0[/center]"
+
+[node name="Score" type="RichTextLabel" parent="."]
+offset_left = -179.0
+offset_top = -287.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_kldst")
+bbcode_enabled = true
+text = "[center]Score: 0[/center]"
+
+[node name="GameOver" type="RichTextLabel" parent="."]
+visible = false
+offset_left = -179.0
+offset_top = -207.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_kldst")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]Game Over![/center]"
+
+[node name="NewRecord" type="RichTextLabel" parent="."]
+visible = false
+offset_left = -179.0
+offset_top = -25.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_kldst")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]New High Score![/center]"
+
+[node name="Restart" type="RichTextLabel" parent="."]
+visible = false
+offset_left = -179.0
+offset_top = 100.0
+offset_right = 180.0
+offset_bottom = 328.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("4_kldst")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+text = "[center]Tap to restart![/center]"
+
+[node name="GainPoint" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_b2bpf")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_7lihs")
+
+[connection signal="body_entered" from="Floor" to="." method="game_over"]
+[connection signal="body_entered" from="Pipe" to="." method="game_over"]
+[connection signal="body_entered" from="Pipe/Gap" to="." method="add_point"]
